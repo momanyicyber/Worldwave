@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worldwave | Send money USA to Kenya</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#14213d}
+    header{background:#102a43;color:white;padding:22px 18px;display:flex;justify-content:space-between;align-items:center}
+    .brand{font-size:24px;font-weight:800;letter-spacing:.3px}.tag{font-size:12px;color:#c9d8e8}
+    main{max-width:900px;margin:28px auto;padding:0 16px}
+    .hero{background:linear-gradient(135deg,#123b65,#087e8b);color:white;padding:28px 22px;border-radius:18px}
+    h1{font-size:30px;margin:0 0 12px}.hero p{line-height:1.55;margin:0;color:#e8f5ff}
+    .panel{background:white;margin-top:20px;padding:22px;border-radius:16px;box-shadow:0 5px 20px #18324a12}
+    h2{margin-top:0;font-size:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+    input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff}
+    .estimate{margin:16px 0;padding:15px;background:#eaf7f8;border-radius:10px;font-size:18px;font-weight:700}
+    button{width:100%;padding:15px;background:#087e8b;color:white;border:0;border-radius:10px;font-size:16px;font-weight:700}
+    .notice{font-size:13px;color:#64748b;line-height:1.5;margin-top:14px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .feature{background:white;padding:16px;border-radius:12px;font-weight:700}
+    footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
+    @media(max-width:600px){.grid,.features{grid-template-columns:1fr}h1{font-size:25px}}
+  </style>
+</head>
+<body>
+<header><div><div class="brand">🌍 Worldwave</div><div class="tag">Money moves. Worlds connect.</div></div><div>USA ⇄ Kenya</div></header>
+<main>
+  <section class="hero">
+    <h1>Send money across borders, simply.</h1>
+    <p>Worldwave is being built to make transfers between the United States and Kenya easier, clearer, and more convenient.</p>
+  </section>
+  <section class="panel">
+    <h2>Transfer estimate</h2>
+    <div class="grid">
+      <div><label for="amount">You send (USD)</label><input id="amount" type="number" min="1" value="100" oninput="calculate()"></div>
+      <div><label for="destination">Send to</label><select id="destination"><option>Kenya (KES)</option><option>United States (USD)</option></select></div>
+    </div>
+    <div class="estimate" id="estimate">Estimated amount: KES 12,900</div>
+    <button onclick="alert('Worldwave is currently a website preview. Live money transfers will be enabled only after payment partners, compliance, and security are set up.')">Get started</button>
+    <p class="notice">Preview only: this site does not currently process, hold, or transfer real money. Exchange rate shown is an example and is not live.</p>
+  </section>
+  <div class="features">
+    <div class="feature">🔒 Built with security in mind</div>
+    <div class="feature">🌐 USA & Kenya transfer focus</div>
+    <div class="feature">💬 Clear transfer estimates</div>
+  </div>
+</main>
+<footer>© 2026 Worldwave. A transfer service in development.</footer>
+<script>
+function calculate(){
+  const amount = Math.max(0, Number(document.getElementById('amount').value)||0);
+  const destination = document.getElementById('destination').value;
+  const estimate = destination.includes('Kenya') ? 'Estimated amount: KES ' + Math.round(amount*129).toLocaleString() : 'Estimated amount: USD ' + amount.toFixed(2);
+  document.getElementById('estimate').textContent = estimate;
+}
+calculate();
+</script>
+</body>
+</html>
